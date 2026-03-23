@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Builder</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #1a1f36;
+      --muted: #5c647b;
+      --border: #dce2f0;
+      --primary: #2563eb;
+      --primary-dark: #1e4fc5;
+      --success: #0f766e;
+      --shadow: 0 10px 30px rgba(21, 34, 70, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.15fr);
+      gap: 18px;
+      min-height: 100vh;
+    }
+
+    .left,
+    .right {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .left {
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 36px);
+    }
+
+    .right {
+      padding: 18px;
+      overflow: auto;
+      max-height: calc(100vh - 36px);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #9db8ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .row {
+      margin-bottom: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+      background: #eef2ff;
+      color: #273567;
+    }
+
+    .btn.secondary:hover {
+      background: #dde5ff;
+    }
+
+    .btn.ghost {
+      background: #f4f6fb;
+      color: #2e3a63;
+      border: 1px solid var(--border);
+    }
+
+    .btn.danger {
+      background: #fff2f2;
+      color: #b42318;
+      border: 1px solid #ffd1d1;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    .status.error {
+      color: #b42318;
+    }
+
+    .entry {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #344054;
+      font-size: 0.9rem;
+    }
+
+    .skill-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .skill-tags,
+    .cv-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #e8efff;
+      color: #26418c;
+      border-radius: 100px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .cv {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      color: #1f2937;
+      border: 1px solid #e3e8f4;
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .cv-header h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: 0.2px;
+    }
+
+    .cv-header .title {
+      margin-top: 6px;
+      color: #37446a;
+      font-weight: 600;
+    }
+
+    .cv-header .contact {
+      margin-top: 8px;
+      color: #59617b;
+      font-size: 0.92rem;
+    }
+
+    .cv-section {
+      margin-top: 20px;
+    }
+
+    .cv-section h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.9px;
+      color: #1f3779;
+      border-bottom: 1px solid #d9e2f6;
+      padding-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .cv-item {
+      margin-bottom: 11px;
+    }
+
+    .cv-item .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .cv-item .muted {
+      color: #525f7f;
+      font-size: 0.89rem;
+    }
+
+    .cv-item p,
+    .cv-section p {
+      margin: 5px 0 0;
+      line-height: 1.5;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .empty {
+      color: #7c859f;
+      font-style: italic;
+    }
+
+    @media (max-width: 1080px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+      .left,
+      .right {
+        max-height: none;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+        margin: 0;
+      }
+      .page {
+        display: block;
+        padding: 0;
+      }
+      .left {
+        display: none;
+      }
+      .right {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-height: none;
+      }
+      .cv {
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="left">
+      <h1>CV Builder</h1>
+      <p class="sub">Fill your details, preview live, then export as PDF.</p>
+
+      <div class="section">
+        <h2 class="section-title">Personal Info</h2>
+        <div class="grid-2">
+          <div class="row">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" placeholder="Jane Doe" />
+          </div>
+          <div class="row">
+            <label for="jobTitle">Job Title</label>
+            <input id="jobTitle" type="text" placeholder="Product Designer" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="row">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="jane@example.com" />
+          </div>
+          <div class="row">
+            <label for="phone">Phone</label>
+            <input id="phone" type="text" placeholder="+1 123 456 7890" />
+          </div>
+        </div>
+        <div class="row">
+          <label for="location">Location</label>
+          <input id="location" type="text" placeholder="Istanbul, Turkey" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <div class="row">
+          <label for="summary">Summary</label>
+          <textarea id="summary" placeholder="Write a short professional profile..."></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Work Experience</h2>
+        <div id="workList"></div>
+        <button id="addWorkBtn" class="btn ghost" type="button">+ Add Work Experience</button>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Education</h2>
+        <div id="eduList"></div>
+        <button id="addEduBtn" class="btn ghost" type="button">+ Add Education</button>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-wrap">
+          <input id="skillInput" type="text" placeholder="Type a skill and press Enter or Add" />
+          <button id="addSkillBtn" class="btn ghost" type="button">Add</button>
+        </div>
+        <div id="skillTags" class="skill-tags"></div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Export</h2>
+        <div class="actions">
+          <button id="downloadPdfBtn" class="btn primary" type="button">Download PDF</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="right">
+      <div id="cvPreview" class="cv"></div>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      fullName: "",
+      jobTitle: "",
+      email: "",
+      phone: "",
+      location: "",
+      summary: "",
+      work: [],
+      education: [],
+      skills: []
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const cvPreview = byId("cvPreview");
+    const workList = byId("workList");
+    const eduList = byId("eduList");
+    const skillTags = byId("skillTags");
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function createId() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function bindInput(id, key) {
+      const el = byId(id);
+      el.addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        renderCV();
+      });
+    }
+
+    function renderWorkForm() {
+      workList.innerHTML = state.work
+        .map((entry, index) => `
+          <div class="entry" data-id="${entry.id}">
+            <div class="entry-header">
+              <span>Experience ${index + 1}</span>
+              <button class="btn danger remove-work" data-id="${entry.id}" type="button">Remove</button>
+            </div>
+            <div class="grid-2">
+              <div class="row">
+                <label>Company</label>
+                <input type="text" data-field="company" data-id="${entry.id}" value="${escapeHtml(entry.company)}" />
+              </div>
+              <div class="row">
+                <label>Position</label>
+                <input type="text" data-field="position" data-id="${entry.id}" value="${escapeHtml(entry.position)}" />
+              </div>
+            </div>
+            <div class="row">
+              <label>Dates</label>
+              <input type="text" data-field="dates" data-id="${entry.id}" placeholder="Jan 2022 - Present" value="${escapeHtml(entry.dates)}" />
+            </div>
+            <div class="row">
+              <label>Description</label>
+              <textarea data-field="description" data-id="${entry.id}" placeholder="Achievements and responsibilities...">${escapeHtml(entry.description)}</textarea>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      workList.querySelectorAll("input, textarea").forEach((el) => {
+        el.addEventListener("input", (e) => {
+          const id = e.target.dataset.id;
+          const field = e.target.dataset.field;
+          const item = state.work.find((w) => w.id === id);
+          if (!item) return;
+          item[field] = e.target.value;
+          renderCV();
+        });
+      });
+
+      workList.querySelectorAll(".remove-work").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.work = state.work.filter((w) => w.id !== btn.dataset.id);
+          renderWorkForm();
+          renderCV();
+        });
+      });
+    }
+
+    function renderEducationForm() {
+      eduList.innerHTML = state.education
+        .map((entry, index) => `
+          <div class="entry" data-id="${entry.id}">
+            <div class="entry-header">
+              <span>Education ${index + 1}</span>
+              <button class="btn danger remove-edu" data-id="${entry.id}" type="button">Remove</button>
+            </div>
+            <div class="grid-2">
+              <div class="row">
+                <label>School</label>
+                <input type="text" data-field="school" data-id="${entry.id}" value="${escapeHtml(entry.school)}" />
+              </div>
+              <div class="row">
+                <label>Degree</label>
+                <input type="text" data-field="degree" data-id="${entry.id}" value="${escapeHtml(entry.degree)}" />
+              </div>
+            </div>
+            <div class="row">
+              <label>Dates</label>
+              <input type="text" data-field="dates" data-id="${entry.id}" placeholder="2018 - 2022" value="${escapeHtml(entry.dates)}" />
+            </div>
+          </div>
+        `)
+        .join("");
+
+      eduList.querySelectorAll("input").forEach((el) => {
+        el.addEventListener("input", (e) => {
+          const id = e.target.dataset.id;
+          const field = e.target.dataset.field;
+          const item = state.education.find((ed) => ed.id === id);
+          if (!item) return;
+          item[field] = e.target.value;
+          renderCV();
+        });
+      });
+
+      eduList.querySelectorAll(".remove-edu").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.education = state.education.filter((ed) => ed.id !== btn.dataset.id);
+          renderEducationForm();
+          renderCV();
+        });
+      });
+    }
+
+    function renderSkillTags() {
+      skillTags.innerHTML = state.skills
+        .map((skill, index) => `
+          <span class="tag">
+            ${escapeHtml(skill)}
+            <button type="button" data-index="${index}" class="remove-skill" aria-label="Remove ${escapeHtml(skill)}">x</button>
+          </span>
+        `)
+        .join("");
+
+      skillTags.querySelectorAll(".remove-skill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.skills.splice(Number(btn.dataset.index), 1);
+          renderSkillTags();
+          renderCV();
+        });
+      });
+    }
+
+    function renderCV() {
+      const name = escapeHtml(state.fullName || "Your Name");
+      const title = escapeHtml(state.jobTitle || "Job Title");
+      const contact = [state.email, state.phone, state.location].filter(Boolean).map(escapeHtml).join(" | ");
+      const summary = state.summary.trim()
+        ? `<p>${escapeHtml(state.summary)}</p>`
+        : `<p class="empty">Your professional summary will appear here.</p>`;
+
+      const workHtml = state.work.length
+        ? state.work
+            .map((w) => `
+              <div class="cv-item">
+                <div class="top">
+                  <span>${escapeHtml(w.position || "Position")} - ${escapeHtml(w.company || "Company")}</span>
+                  <span>${escapeHtml(w.dates || "")}</span>
+                </div>
+                ${w.description ? `<p>${escapeHtml(w.description)}</p>` : `<p class="empty">No description yet.</p>`}
+              </div>
+            `)
+            .join("")
+        : `<p class="empty">Add your work experience details.</p>`;
+
+      const eduHtml = state.education.length
+        ? state.education
+            .map((ed) => `
+              <div class="cv-item">
+                <div class="top">
+                  <span>${escapeHtml(ed.degree || "Degree")} - ${escapeHtml(ed.school || "School")}</span>
+                  <span>${escapeHtml(ed.dates || "")}</span>
+                </div>
+              </div>
+            `)
+            .join("")
+        : `<p class="empty">Add your education details.</p>`;
+
+      const skillsHtml = state.skills.length
+        ? `<div class="cv-skills">${state.skills.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}</div>`
+        : `<p class="empty">Add your key skills.</p>`;
+
+      cvPreview.innerHTML = `
+        <header class="cv-header">
+          <h2>${name}</h2>
+          <div class="title">${title}</div>
+          <div class="contact">${contact || "email@example.com | +1 000 000 0000 | City, Country"}</div>
+        </header>
+
+        <section class="cv-section">
+          <h3>Professional Summary</h3>
+          ${summary}
+        </section>
+
+        <section class="cv-section">
+          <h3>Work Experience</h3>
+          ${workHtml}
+        </section>
+
+        <section class="cv-section">
+          <h3>Education</h3>
+          ${eduHtml}
+        </section>
+
+        <section class="cv-section">
+          <h3>Skills</h3>
+          ${skillsHtml}
+        </section>
+      `;
+    }
+
+    function addWorkEntry() {
+      state.work.push({
+        id: createId(),
+        company: "",
+        position: "",
+        dates: "",
+        description: ""
+      });
+      renderWorkForm();
+      renderCV();
+    }
+
+    function addEducationEntry() {
+      state.education.push({
+        id: createId(),
+        school: "",
+        degree: "",
+        dates: ""
+      });
+      renderEducationForm();
+      renderCV();
+    }
+
+    function addSkill() {
+      const input = byId("skillInput");
+      const value = input.value.trim();
+      if (!value) return;
+      if (!state.skills.includes(value)) {
+        state.skills.push(value);
+      }
+      input.value = "";
+      renderSkillTags();
+      renderCV();
+    }
+
+    function downloadPdf() {
+      window.print();
+    }
+
+    bindInput("fullName", "fullName");
+    bindInput("jobTitle", "jobTitle");
+    bindInput("email", "email");
+    bindInput("phone", "phone");
+    bindInput("location", "location");
+    bindInput("summary", "summary");
+
+    byId("addWorkBtn").addEventListener("click", addWorkEntry);
+    byId("addEduBtn").addEventListener("click", addEducationEntry);
+    byId("addSkillBtn").addEventListener("click", addSkill);
+    byId("skillInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addSkill();
+      }
+    });
+    byId("downloadPdfBtn").addEventListener("click", downloadPdf);
+
+    addWorkEntry();
+    addEducationEntry();
+    renderSkillTags();
+    renderCV();
+  </script>
+</body>
+</html>
